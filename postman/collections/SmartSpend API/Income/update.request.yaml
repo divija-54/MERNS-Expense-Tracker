@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:5000/api/income/6b2375b3563a798157d12075
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"amount\": 36000,\r
+
+    \  \"notes\": \"Updated monthly pay\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11fu}}"
+order: 4000

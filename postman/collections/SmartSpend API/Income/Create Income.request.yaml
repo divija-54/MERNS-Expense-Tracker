@@ -1,0 +1,39 @@
+$kind: http-request
+url: http://localhost:5000/api/income
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"Groceries\",\r
+
+    \  \"source\": \"Salary\",\r
+
+    \  \"amount\": 35000,\r
+
+    \  \"date\": \"2026-12-01\",\r
+
+    \  \"notes\": \"Monthly pay\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11fu}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      const response = pm.response.json();
+
+      const incomeId = response.income?._id || response._id;
+
+      if (incomeId) {
+          pm.collectionVariables.set("incomeId", incomeId);
+      }
+
+      pm.test("Income created successfully", function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 201]);
+          pm.expect(response.success).to.eql(true);
+      });
+    language: text/javascript
+order: 1000

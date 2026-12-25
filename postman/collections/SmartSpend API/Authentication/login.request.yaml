@@ -1,0 +1,27 @@
+$kind: http-request
+url: http://localhost:5000/api/auth/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"user01@gmail.com\",\r
+
+    \  \"password\": \"Password123\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      const response = pm.response.json();
+
+      if (response.token) {
+          pm.collectionVariables.set("token", response.token);
+      }
+
+      pm.test("Login successful", function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 201]);
+          pm.expect(response.success).to.eql(true);
+      });
+    language: text/javascript
+order: 1000

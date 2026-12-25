@@ -1,0 +1,39 @@
+$kind: http-request
+url: http://localhost:5000/api/expenses
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"Groceries\",\r
+
+    \  \"amount\": 450,\r
+
+    \  \"category\": \"Food\",\r
+
+    \  \"date\": \"2026-12-17\",\r
+
+    \  \"notes\": \"Weekly market run\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0opu}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      const response = pm.response.json();
+
+      const expenseId = response.expense?._id || response._id;
+
+      if (expenseId) {
+          pm.collectionVariables.set("expenseId", expenseId);
+      }
+
+      pm.test("Expense created successfully", function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 201]);
+          pm.expect(response.success).to.eql(true);
+      });
+    language: text/javascript
+order: 1000

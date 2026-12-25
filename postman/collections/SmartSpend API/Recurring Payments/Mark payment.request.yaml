@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:5000/api/recurring-payments/6b2d18a6d5809ca994df942f/mark-paid
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11sa}}"
+order: 5000

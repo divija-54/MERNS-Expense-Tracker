@@ -1,0 +1,35 @@
+$kind: http-request
+url: http://localhost:5000/api/savings-goals
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"Emergency Fund\",\r
+
+    \  \"targetAmount\": 50000,\r
+
+    \  \"targetDate\": \"2027-06-30\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0opu}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      const response = pm.response.json();
+
+      const goalId = response.goal?._id || response.savingsGoal?._id || response._id;
+
+      if (goalId) {
+          pm.collectionVariables.set("goalId", goalId);
+      }
+
+      pm.test("Savings goal created successfully", function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 201]);
+          pm.expect(response.success).to.eql(true);
+      });
+    language: text/javascript
+order: 1000

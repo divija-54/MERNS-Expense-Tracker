@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:5000/api/income
+method: GET
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11fu}}"
+order: 2000

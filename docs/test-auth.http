@@ -1,0 +1,207 @@
+
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "StrongPass123!"
+}
+
+
+###
+
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "StrongPass123!"
+}
+
+###
+
+GET http://localhost:5000/api/auth/me
+
+###
+
+GET http://localhost:5000/api/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjE1NzMxNywiZXhwIjoxNzkyNzYyMTE3fQ.FU8ULMmTzJbcQ_xcQew2YI9foAAOWnHDu801KzTGYSE
+
+
+###
+
+POST http://localhost:5000/api/expenses
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjE1NzY3MywiZXhwIjoxNzkyNzYyNDczfQ.kDxvpho_b8_cdseKFd3enwYUhpSynr5fYY91OEakgFY
+
+{
+  "title": "Lunch",
+  "amount": 250,
+  "category": "Food",
+  "date": "2026-10-16",
+  "description": "Lunch at college"
+}
+
+
+###
+
+GET http://localhost:5000/api/expenses
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjE1ODE2MSwiZXhwIjoxNzkyNzYyOTYxfQ.ruDK-gmw3kuKUtfTeuNYFQLWw7_j2g1kA8Bbd9TXac0
+
+
+###
+
+PUT http://localhost:5000/api/expenses/6ad2289653427396274f0659 
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjE1ODkxNiwiZXhwIjoxNzkyNzYzNzE2fQ.cjU3uLyJpM6YIfQKbqrcq-4Sn_tYBC-9SsKgWDoCr_0
+
+{
+  "amount": 300,
+  "description": "Updated lunch expense"
+}
+
+### Delete an expense
+DELETE http://localhost:5000/api/expenses/6ad2289653427396274f0659
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjE1OTk4OSwiZXhwIjoxNzkyNzY0Nzg5fQ.6IQeZJzpKSh6VhMVtkvdHHs8d0nZol4xoT_PovV4G6g
+
+### Get Expense Summary
+GET http://localhost:5000/api/expenses/summary
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjE2MDMxNSwiZXhwIjoxNzkyNzY1MTE1fQ.mJ8CgN3Qzg-5OAMc8CvruC2mXs48we-n82_5xy-wIaA
+
+### Create a test expense
+POST http://localhost:5000/api/expenses
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjE2MDMxNSwiZXhwIjoxNzkyNzY1MTE1fQ.mJ8CgN3Qzg-5OAMc8CvruC2mXs48we-n82_5xy-wIaA
+Content-Type: application/json
+
+{
+  "title": "Lunch",
+  "amount": 250,
+  "category": "Food",
+  "description": "Test expense for SmartSpend"
+}
+
+### Create a test income
+POST http://localhost:5000/api/income
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwNTUxMCwiZXhwIjoxNzkyOTEwMzEwfQ.cLm1BsF0gW4fKANuM0ytJTA7lgLc5CKpYEBpawIc_tA
+Content-Type: application/json
+
+{
+  "title": "Monthly Salary",
+  "amount": 25000,
+  "source": "Salary",
+  "description": "Test income for SmartSpend"
+}
+
+### Get all income records
+GET http://localhost:5000/api/income
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwNTY5OSwiZXhwIjoxNzkyOTEwNDk5fQ.MLjfFB9hVSmulR5lJxgoh1w8jHAvxhKIuzcjUGHrvJQ
+
+### Update an income record
+PUT http://localhost:5000/api/income/6ad46ab366274c2ab95cf459
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwNTc3NSwiZXhwIjoxNzkyOTEwNTc1fQ.C3aOovbdCms8vmg1gHZMeKPYJMJQ-VJuJ9R0VglTiH4
+Content-Type: application/json
+
+{
+  "amount": 28000,
+  "description": "Updated monthly salary"
+}
+
+### Create a recurring payment
+POST http://localhost:5000/api/recurring-payments
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwNjQwMiwiZXhwIjoxNzkyOTExMjAyfQ.iJmD_5d_1P1e51ZAzawzwn8EbEOo6SmseS4Tc42SMd0
+Content-Type: application/json
+
+{
+  "title": "House Rent",
+  "amount": 10000,
+  "category": "Housing",
+  "frequency": "monthly",
+  "nextDueDate": "2026-11-01",
+  "description": "Monthly house rent"
+}
+
+### Get all recurring payments
+GET http://localhost:5000/api/recurring-payments
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwNjQ4OSwiZXhwIjoxNzkyOTExMjg5fQ.jHFEjRHZuW7eGBeugjI-o1JZEe5JPhQIKEcBePzZ8Pg
+
+### Update a recurring payment
+PUT http://localhost:5000/api/recurring-payments/6ad46cfacb3a4f3823601496
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwNjU5MSwiZXhwIjoxNzkyOTExMzkxfQ.8MLfiuIzZulEuM5x2twIJ7-R5DmESOhaBFUOOCUDCKk
+Content-Type: application/json
+
+{
+  "amount": 12000,
+  "description": "Updated monthly house rent"
+}
+
+### Delete a recurring payment
+DELETE http://localhost:5000/api/recurring-payments/6ad46cfacb3a4f3823601496
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwNzIyNSwiZXhwIjoxNzkyOTEyMDI1fQ.ew9gB9Xp_80CkwWnsDVT32OaPCnym1Hk52qPxWBb7_w
+
+### Get monthly financial plan
+GET http://localhost:5000/api/financial-planner?month=2026-10&safetyBuffer=3000
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwNzU4MSwiZXhwIjoxNzkyOTEyMzgxfQ.MMLEbK5QAevKMqB9YBlrVgP7py_bw_xsoC_wZuCN0WY
+
+### Create a savings goal
+POST http://localhost:5000/api/savings-goals
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwNzk4OCwiZXhwIjoxNzkyOTEyNzg4fQ.IkBHIqNqsX7lxEvD_fUvZzYRqFiMCapqSlxxVAIKB-w
+Content-Type: application/json
+
+{
+  "title": "Buy a Laptop",
+  "targetAmount": 60000,
+  "currentAmount": 10000,
+  "targetDate": "2027-06-30",
+  "category": "Electronics",
+  "description": "Savings goal for a new laptop"
+}
+
+### Get all savings goals
+GET http://localhost:5000/api/savings-goals
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwODE0MCwiZXhwIjoxNzkyOTEyOTQwfQ.RlwxW2IQYanY2smgHhStALlPC8ITI4Vin3SoUaDMsCg
+
+### Update savings goal
+PUT http://localhost:5000/api/savings-goals/6ad47330b46a5c6fdfafd172
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwODIxNiwiZXhwIjoxNzkyOTEzMDE2fQ.LeRL1xpy7d8gSVgQSKFZJIxTxUpKrMDGfYvzE8QHEtI
+Content-Type: application/json
+
+{
+  "currentAmount": 15000
+}
+
+### Delete savings goal
+DELETE http://localhost:5000/api/savings-goals/6ad47330b46a5c6fdfafd172
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwODM2NywiZXhwIjoxNzkyOTEzMTY3fQ.Uqh4lC1FIqpfPHYYT4r87OYqrXWNt_m553IHJtdYaAA
+
+### Create a savings goal for contribution testing
+POST http://localhost:5000/api/savings-goals
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwODY2NSwiZXhwIjoxNzkyOTEzNDY1fQ.wZCZ6HOejPmw9EhRlblnOQ1RJBuCn8AWN5JDtwiDRO4
+Content-Type: application/json
+
+{
+  "title": "Contribution Test Goal",
+  "targetAmount": 10000,
+  "currentAmount": 2000,
+  "targetDate": "2027-06-30",
+  "category": "General",
+  "description": "Temporary goal for testing contributions"
+}
+
+### Add a savings contribution
+POST http://localhost:5000/api/savings-contributions/6ad475ce90ec924f2111031e
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwODc1NywiZXhwIjoxNzkyOTEzNTU3fQ.pYd7vHXHPCRXaTczpDUBs4cZng_CXWzrAUSh77OY3ug
+Content-Type: application/json
+
+{
+  "amount": 1000,
+  "note": "First test contribution"
+}
+
+### Get savings contribution history
+GET http://localhost:5000/api/savings-contributions/6ad475ce90ec924f2111031e
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwODg1MCwiZXhwIjoxNzkyOTEzNjUwfQ.pt6L8jQ0sRHZLRQwJQtpHyZRjCbGa7q_z_BtS3csI9Q
+
+### Get savings goals with progress
+GET http://localhost:5000/api/savings-goals
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhY2Y4M2FlYTg2ZDJmMmZlNjUzOGQ0NSIsImlhdCI6MTc5MjMwOTA4NiwiZXhwIjoxNzkyOTEzODg2fQ.rPcU8vQzMmjxGcxoDyBj7Xzz7ptIpRNudtHt_nuPnrU

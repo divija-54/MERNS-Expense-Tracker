@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:5000/api/savings-goals/6b24f2b146d7c883d650d937
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"targetAmount\": 60000,\r
+
+    \  \"title\": \"Emergency Fund Plus\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0opu}}"
+order: 3000

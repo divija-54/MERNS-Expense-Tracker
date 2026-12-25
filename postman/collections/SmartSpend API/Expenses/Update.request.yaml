@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:5000/api/expenses/6b24f05646d7c883d650d936
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"Groceries Updated\",\r
+
+    \  \"amount\": 500\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0opu}}"
+order: 4000

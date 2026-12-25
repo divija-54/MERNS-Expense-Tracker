@@ -1,0 +1,25 @@
+$kind: http-request
+url: http://localhost:5000/api/recurring-payments/6b2d1587d5809ca994df942e
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"Monthly Internet Bill\",\r
+
+    \  \"amount\": 1200,\r
+
+    \  \"category\": \"Utilities\",\r
+
+    \  \"frequency\": \"monthly\",\r
+
+    \  \"isActive\": true,\r
+
+    \  \"description\": \"Updated internet payment\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11sa}}"
+order: 4000

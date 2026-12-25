@@ -1,0 +1,29 @@
+$kind: collection
+variables:
+  - key: incomeId
+    value: ""
+    disabled: false
+  - key: token
+    value: ""
+    disabled: false
+  - key: expenseId
+    value: ""
+    disabled: false
+  - key: json_web_token_11fu
+    secret: true
+    disabled: false
+  - key: goalId
+    value: ""
+    disabled: false
+  - key: json_web_token_0dip
+    secret: true
+    disabled: false
+  - key: recurringPaymentId
+    value: ""
+    disabled: false
+  - key: json_web_token_11sa
+    secret: true
+    disabled: false
+  - key: json_web_token_0opu
+    secret: true
+    disabled: false

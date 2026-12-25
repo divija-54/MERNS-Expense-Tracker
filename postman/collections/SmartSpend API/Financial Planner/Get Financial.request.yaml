@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:5000/api/financial-planner?month=2026-12&safetyBuffer=5000
+method: GET
+queryParams:
+  month: 2026-12
+  safetyBuffer: "5000"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0opu}}"
+order: 1000

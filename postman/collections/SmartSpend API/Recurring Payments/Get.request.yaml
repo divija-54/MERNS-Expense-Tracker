@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:5000/api/recurring-payments
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11sa}}"
+order: 3000

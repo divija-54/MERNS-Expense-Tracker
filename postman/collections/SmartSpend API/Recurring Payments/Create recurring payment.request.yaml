@@ -1,0 +1,41 @@
+$kind: http-request
+url: http://localhost:5000/api/recurring-payments
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"Internet Bill\",\r
+
+    \  \"amount\": 999,\r
+
+    \  \"category\": \"Utilities\",\r
+
+    \  \"frequency\": \"monthly\",\r
+
+    \  \"nextDueDate\": \"2026-12-24\",\r
+
+    \  \"description\": \"Monthly internet bill payment\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0dip}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      const response = pm.response.json();
+
+      const recurringPaymentId = response.payment?._id || response.recurringPayment?._id || response._id;
+
+      if (recurringPaymentId) {
+          pm.collectionVariables.set("recurringPaymentId", recurringPaymentId);
+      }
+
+      pm.test("Recurring payment created successfully", function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 201]);
+          pm.expect(response.success).to.eql(true);
+      });
+    language: text/javascript
+order: 2000
